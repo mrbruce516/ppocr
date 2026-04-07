@@ -1,0 +1,19 @@
+services:
+  ppocr:
+    image: ppocr
+    container_name: ppocr
+    volumes:
+      - ./test:/root/test
+      - ./paddlex:/root/.paddlex
+    shm_size: "8gb"
+    #network_mode: "host"
+    stdin_open: true
+    tty: true
+    command: /bin/bash
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

@@ -37,3 +37,8 @@ RUN chmod 1777 /tmp && \
 COPY --from=builder /opt/conda/envs/paddleocr /opt/conda/envs/paddleocr
 
 ENV PATH="/opt/conda/envs/paddleocr/bin:$PATH"
+
+# 安装服务化
+RUN paddlex --install serving
+
+CMD ["paddlex", "--serve", "--pipeline", "/root/OCR.yaml"]
